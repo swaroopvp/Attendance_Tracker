@@ -523,7 +523,7 @@
 
         if (!parsed.fontSize) parsed.fontSize = 'default';
         if (parsed.activeMode !== 'grace' && parsed.activeMode !== 'compoff') {
-          parsed.activeMode = 'grace';
+          parsed.activeMode = 'compoff';
         }
 
         this.save(parsed);
@@ -545,7 +545,7 @@
     initDefault(name = '') {
       const data = {
         name,
-        activeMode: 'grace',
+        activeMode: 'compoff',
         sessions: { ...DEFAULT_SESSIONS },
         holidays: [...DEFAULT_HOLIDAYS],
         records: [],
@@ -951,7 +951,7 @@
     }
 
     getActiveMode() {
-      return (this.data && this.data.activeMode === 'compoff') ? 'compoff' : 'grace';
+      return (this.data && this.data.activeMode === 'grace') ? 'grace' : 'compoff';
     }
 
     initElements() {
