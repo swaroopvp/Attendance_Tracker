@@ -1598,7 +1598,7 @@
       if (evalItem.tag === 'od_full') return `<span class="remark-tag remark-tag-od">OD</span>`;
       if (evalItem.tag === 'coff_full') return `<span class="remark-tag remark-tag-coff">COFF</span>`;
       if (evalItem.tag === 'leave_full') return `<span class="remark-tag remark-tag-leave">Leave</span>`;
-      if (evalItem.tag === 'absent_full') return `<span class="remark-tag remark-tag-neutral">Absent</span>`;
+      if (evalItem.tag === 'absent_full') return `<span class="remark-tag remark-tag-danger">Absent</span>`;
 
       let badgePart = '';
       if (rec && (rec.status === 'OD_HALF' || (rec.status === 'OD' && (rec.duration === 'FN' || rec.duration === 'AN')))) {
@@ -1635,7 +1635,7 @@
 
       if (hasIn && hasOut) {
         if (rec.status === 'COFF') return `<span class="remark-tag remark-tag-coff">COFF</span>`;
-        if (rec.status === 'A') return `<span class="remark-tag remark-tag-neutral">Absent</span>`;
+        if (rec.status === 'A') return `<span class="remark-tag remark-tag-danger">Absent</span>`;
 
         if (rec.status === 'OD_HALF' || (rec.status === 'OD' && (rec.duration === 'FN' || rec.duration === 'AN'))) {
           const session = rec.duration || (TimeEngine.identifyPresentSession(rec.inTime, rec.outTime) === 'AN' ? 'FN' : 'AN');
@@ -1661,7 +1661,7 @@
       if (rec.status === 'OD') return `<span class="remark-tag remark-tag-od">OD</span>`;
       if (rec.status === 'COFF') return `<span class="remark-tag remark-tag-coff">COFF</span>`;
       if (rec.status === 'CL') return `<span class="remark-tag remark-tag-leave">Leave</span>`;
-      if (rec.status === 'A') return `<span class="remark-tag remark-tag-neutral">Absent</span>`;
+      if (rec.status === 'A') return `<span class="remark-tag remark-tag-danger">Absent</span>`;
       return '';
     }
 
@@ -2545,7 +2545,7 @@
           else if (row.status === 'COFF') statusBadge = `<span class="remark-tag remark-tag-coff">COFF</span>`;
           else if (row.status === 'CL') statusBadge = `<span class="remark-tag remark-tag-leave">Leave</span>`;
           else if (row.status === 'CL_HALF') statusBadge = `<span class="remark-tag remark-tag-leave">Leave ${row.duration}</span>`;
-          else if (row.status === 'A') statusBadge = `<span class="remark-tag remark-tag-neutral">Absent</span>`;
+          else if (row.status === 'A') statusBadge = `<span class="remark-tag remark-tag-danger">Absent</span>`;
 
           let remarksHtml = '';
           if (mode === 'grace' && TimeEngine.isDateInRange(row.date, shared.grace.cycleStart, shared.grace.cycleEnd)) {
