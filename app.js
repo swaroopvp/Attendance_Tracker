@@ -1721,8 +1721,8 @@
 
       if (this.logModeLabel) {
         this.logModeLabel.textContent = (mode === 'grace')
-          ? `Grace Time · ${TimeEngine.formatDateShort(graceCycle.cycleStart)} – ${TimeEngine.formatDateShort(graceCycle.cycleEnd)}`
-          : `Comp-Off · ${monthWin.monthLabel}`;
+          ? `${TimeEngine.formatDateShort(graceCycle.cycleStart)} – ${TimeEngine.formatDateShort(graceCycle.cycleEnd)}`
+          : `${monthWin.monthLabel}`;
       }
 
       if (this.logPrevMonthPrompt) {

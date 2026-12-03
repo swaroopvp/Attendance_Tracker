@@ -178,12 +178,18 @@
         <div class="panel-header">
           <div class="panel-title-group">
             <h2 class="panel-title">Attendance Log</h2>
-            <span class="panel-cycle-sub" id="logModeLabel">Grace Time</span>
           </div>
           <div class="panel-actions-group">
             <button id="btnSparkImageUpload" class="btn-pill-action" title="Upload Attendance">Upload</button>
             <button id="btnLogNewPunch" class="btn-pill-action" title="Add Attendance Entry">Add</button>
           </div>
+        </div>
+        <div class="subpanel-mode-bar">
+          <div class="sub-mode-toggle" id="logModeToggle" role="tablist" aria-label="Tracker Mode">
+            <button type="button" class="mode-pill active" data-mode="compoff" role="tab" aria-selected="true">Comp-Off</button>
+            <button type="button" class="mode-pill" data-mode="grace" role="tab" aria-selected="false">Grace Time</button>
+          </div>
+          <span class="panel-cycle-sub" id="logModeLabel">Dec 2026</span>
         </div>
         <input type="file" id="inputSparkFile" accept="image/*,.pdf,.xlsx,.xls,.csv" style="display: none;">
 
@@ -219,7 +225,11 @@
         <div class="panel-header">
           <div class="panel-title-group">
             <h2 class="panel-title">Settings</h2>
-            <span class="panel-cycle-sub" id="settingsModeLabel">Grace Time Mode</span>
+            <span class="panel-cycle-sub" id="settingsModeLabel">Comp-Off Mode</span>
+          </div>
+          <div class="sub-mode-toggle" id="settingsModeToggle" role="tablist" aria-label="Tracker Mode">
+            <button type="button" class="mode-pill active" data-mode="compoff" role="tab" aria-selected="true">Comp-Off</button>
+            <button type="button" class="mode-pill" data-mode="grace" role="tab" aria-selected="false">Grace Time</button>
           </div>
         </div>
 
