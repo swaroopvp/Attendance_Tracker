@@ -975,7 +975,6 @@
       this.heroGraceExhausted = document.getElementById('heroGraceExhausted');
       this.exhaustedCycleInfo = document.getElementById('exhaustedCycleInfo');
       this.valExhaustedUsedSummary = document.getElementById('valExhaustedUsedSummary');
-      this.btnGraceExhaustedAdd = document.getElementById('btnGraceExhaustedAdd');
       this.heroGraceCountdown = document.getElementById('heroGraceCountdown');
       this.valGraceHours = document.getElementById('valGraceHours');
       this.valGraceMinutes = document.getElementById('valGraceMinutes');
@@ -985,13 +984,11 @@
       this.valGraceDaysRemaining = document.getElementById('valGraceDaysRemaining');
       this.valGraceDaysWord = document.getElementById('valGraceDaysWord');
       this.valGracePeriodDesc = document.getElementById('valGracePeriodDesc');
-      this.btnGraceQuickAdd = document.getElementById('btnGraceQuickAdd');
 
       // Comp-Off Home elements
       this.heroCompOffWrapper = document.getElementById('heroCompOffWrapper');
       this.heroCompOffAchieved = document.getElementById('heroCompOffAchieved');
       this.valCompOffAchievedDesc = document.getElementById('valCompOffAchievedDesc');
-      this.btnCompOffAchievedAdd = document.getElementById('btnCompOffAchievedAdd');
       this.heroCompOffCountdown = document.getElementById('heroCompOffCountdown');
       this.valCompHours = document.getElementById('valCompHours');
       this.valCompMinutes = document.getElementById('valCompMinutes');
@@ -1000,7 +997,7 @@
       this.valCompDaysRemaining = document.getElementById('valCompDaysRemaining');
       this.valCompDaysWord = document.getElementById('valCompDaysWord');
       this.valCompTargetDesc = document.getElementById('valCompTargetDesc');
-      this.btnCompOffQuickAdd = document.getElementById('btnCompOffQuickAdd');
+      this.btnHomeQuickAdd = document.getElementById('btnHomeQuickAdd');
 
       // Navigation
       this.navButtons = document.querySelectorAll('.nav-btn');
@@ -1136,10 +1133,7 @@
         const todayStr = TimeEngine.formatDateISO(TimeEngine.getAnchorDate());
         this.openPunchModal(todayStr, null, false);
       };
-      if (this.btnGraceQuickAdd) this.btnGraceQuickAdd.addEventListener('click', openPunch);
-      if (this.btnGraceExhaustedAdd) this.btnGraceExhaustedAdd.addEventListener('click', openPunch);
-      if (this.btnCompOffQuickAdd) this.btnCompOffQuickAdd.addEventListener('click', openPunch);
-      if (this.btnCompOffAchievedAdd) this.btnCompOffAchievedAdd.addEventListener('click', openPunch);
+      if (this.btnHomeQuickAdd) this.btnHomeQuickAdd.addEventListener('click', openPunch);
       this.btnLogNewPunch.addEventListener('click', openPunch);
 
       const updatePreview = () => this.updatePunchPreview();

@@ -12,7 +12,7 @@
 
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css?v=202612033">
+  <link rel="stylesheet" href="style.css?v=202612034">
 
   <!-- SheetJS, PDF.js & Tesseract for Excel/CSV/PDF/OCR Parsing -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -49,12 +49,6 @@
             <p class="text-see-you" id="exhaustedCycleInfo">Grace time period: 16 Nov – 15 Dec</p>
             <div class="footer-target-section footer-exhausted">
               <p class="text-target-desc" id="valExhaustedUsedSummary">300m 00s used of 300m</p>
-              <button type="button" id="btnGraceExhaustedAdd" class="btn-home-add" title="Log Attendance" aria-label="Log Attendance">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-              </button>
             </div>
           </div>
 
@@ -92,12 +86,6 @@
 
             <div class="footer-target-section">
               <p class="text-target-desc" id="valGracePeriodDesc">Grace time period: 16 Nov – 15 Dec</p>
-              <button type="button" id="btnGraceQuickAdd" class="btn-home-add" title="Log Attendance" aria-label="Log Attendance">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-              </button>
             </div>
           </div>
         </div>
@@ -111,12 +99,6 @@
             <p class="text-see-you">See you next month.</p>
             <div class="footer-target-section footer-exhausted">
               <p class="text-target-desc" id="valCompOffAchievedDesc">10:00:00+ extra hours logged.</p>
-              <button type="button" id="btnCompOffAchievedAdd" class="btn-home-add" title="Log Attendance" aria-label="Log Attendance">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-              </button>
             </div>
           </div>
 
@@ -153,18 +135,20 @@
 
             <div class="footer-target-section">
               <p class="text-target-desc" id="valCompTargetDesc">For a day of Compensatory Off.</p>
-              <button type="button" id="btnCompOffQuickAdd" class="btn-home-add" title="Log Attendance" aria-label="Log Attendance">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-              </button>
             </div>
           </div>
         </div>
 
-        <!-- Mode Toggle Pill at bottom of Home, above menu bar -->
+        <!-- Quick Add (+) & Mode Toggle Pill docked above menu bar -->
         <div class="home-mode-dock">
+          <div class="home-quick-add-row">
+            <button type="button" id="btnHomeQuickAdd" class="btn-home-add" title="Log Attendance" aria-label="Log Attendance">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
           <div class="home-mode-toggle" id="homeModeToggle" role="tablist" aria-label="Tracker Mode">
             <button type="button" class="mode-pill active" data-mode="compoff" role="tab" aria-selected="true">Comp-Off</button>
             <button type="button" class="mode-pill" data-mode="grace" role="tab" aria-selected="false">Grace Time</button>
@@ -499,6 +483,6 @@
 
   </div>
 
-  <script src="app.js?v=202612033"></script>
+  <script src="app.js?v=202612034"></script>
 </body>
 </html>
