@@ -105,14 +105,25 @@ html, body {
 .view-panel.active {
   display: block;
 }
+#viewHome.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
 
 /* ==========================================================================
    HOME TOGGLE PILL & PURE MINIMALIST WELCOME SCREEN (Fixed Hero Scale)
    ========================================================================== */
 .minimal-welcome-container {
-  padding: 28px 28px 24px 28px;
+  flex: 1;
+  padding: 44px 28px 14px 28px;
   display: flex;
   flex-direction: column;
+}
+
+.home-mode-dock {
+  margin-top: auto;
+  padding-top: 24px;
 }
 
 .home-mode-toggle {
@@ -122,7 +133,6 @@ html, body {
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 4px;
-  margin-bottom: 26px;
 }
 
 .mode-pill {
