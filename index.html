@@ -223,14 +223,7 @@
     <section id="viewSettings" class="view-panel">
       <div class="panel-inner">
         <div class="panel-header">
-          <div class="panel-title-group">
-            <h2 class="panel-title">Settings</h2>
-            <span class="panel-cycle-sub" id="settingsModeLabel">Comp-Off Mode</span>
-          </div>
-          <div class="sub-mode-toggle" id="settingsModeToggle" role="tablist" aria-label="Tracker Mode">
-            <button type="button" class="mode-pill active" data-mode="compoff" role="tab" aria-selected="true">Comp-Off</button>
-            <button type="button" class="mode-pill" data-mode="grace" role="tab" aria-selected="false">Grace Time</button>
-          </div>
+          <h2 class="panel-title">Settings</h2>
         </div>
 
         <!-- Font Size Card -->
@@ -253,7 +246,7 @@
           </div>
         </div>
 
-        <!-- Grace Time Office Hours Card (FN / AN) -->
+        <!-- Office Hours Card (FN / AN) -->
         <div class="minimal-card" id="settingsGraceHoursCard">
           <div class="flex-between">
             <label class="setting-lbl">OFFICE HOURS (FN / AN)</label>
@@ -282,22 +275,6 @@
                 <input type="time" id="cfgAnEnd" class="minimal-input-time" value="17:15:00" step="1">
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Comp-Off Office Hours Card (In / Out) -->
-        <div class="minimal-card" id="settingsCompOffHoursCard" style="display: none;">
-          <label class="setting-lbl">OFFICE HOURS</label>
-          <div class="input-inline-wrap">
-            <div class="time-field-wrap">
-              <span class="field-sub-lbl">In:</span>
-              <input type="time" id="cfgShiftStart" class="minimal-input-time" value="10:15:00" step="1">
-            </div>
-            <div class="time-field-wrap">
-              <span class="field-sub-lbl">Out:</span>
-              <input type="time" id="cfgShiftEnd" class="minimal-input-time" value="17:15:00" step="1">
-            </div>
-            <button id="btnSaveShiftTimes" class="btn-pill-action">Save</button>
           </div>
         </div>
 

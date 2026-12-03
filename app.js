@@ -1012,7 +1012,6 @@
       this.logTableBody = document.getElementById('logTableBody');
 
       // Settings elements
-      this.settingsModeLabel = document.getElementById('settingsModeLabel');
       this.fontSizeButtons = document.querySelectorAll('.btn-size-pill');
       this.inputSettingsName = document.getElementById('inputSettingsName');
       this.btnSaveName = document.getElementById('btnSaveName');
@@ -1023,11 +1022,6 @@
       this.cfgAnStart = document.getElementById('cfgAnStart');
       this.cfgAnEnd = document.getElementById('cfgAnEnd');
       this.btnSaveGraceHours = document.getElementById('btnSaveGraceHours');
-
-      this.settingsCompOffHoursCard = document.getElementById('settingsCompOffHoursCard');
-      this.cfgShiftStart = document.getElementById('cfgShiftStart');
-      this.cfgShiftEnd = document.getElementById('cfgShiftEnd');
-      this.btnSaveShiftTimes = document.getElementById('btnSaveShiftTimes');
 
       this.newHolidayDate = document.getElementById('newHolidayDate');
       this.newHolidayName = document.getElementById('newHolidayName');
@@ -1250,34 +1244,6 @@
         }
 
         this.data.sessions = { fnStart, fnEnd, anStart, anEnd };
-        Storage.save(this.data);
-        this.renderAll();
-        this.showToast('Office hours saved');
-      });
-
-      // Save Comp-Off Office Hours (In / Out -> syncs with fnStart / anEnd)
-      this.btnSaveShiftTimes.addEventListener('click', () => {
-        const normalize = (val, fallback) => {
-          const v = (val || '').trim();
-          if (!v) return fallback;
-          return v.split(':').length === 2 ? `${v}:00` : v;
-        };
-
-        const fnStart = normalize(this.cfgShiftStart.value, DEFAULT_SESSIONS.fnStart);
-        const anEnd = normalize(this.cfgShiftEnd.value, DEFAULT_SESSIONS.anEnd);
-        const s1 = TimeEngine.timeStrToSec(fnStart);
-        const s4 = TimeEngine.timeStrToSec(anEnd);
-
-        if (s1 === null || s4 === null || s1 >= s4) {
-          this.showToast('Invalid office hours (In must be earlier than Out)');
-          return;
-        }
-
-        this.data.sessions = {
-          ...(this.data.sessions || DEFAULT_SESSIONS),
-          fnStart,
-          anEnd
-        };
         Storage.save(this.data);
         this.renderAll();
         this.showToast('Office hours saved');
@@ -1836,16 +1802,6 @@
     }
 
     renderSettings() {
-      const mode = this.getActiveMode();
-      if (this.settingsModeLabel) {
-        this.settingsModeLabel.textContent = mode === 'grace' ? 'Grace Time Mode' : 'Comp-Off Mode';
-      }
-
-      if (this.settingsGraceHoursCard && this.settingsCompOffHoursCard) {
-        this.settingsGraceHoursCard.style.display = mode === 'grace' ? 'flex' : 'none';
-        this.settingsCompOffHoursCard.style.display = mode === 'compoff' ? 'flex' : 'none';
-      }
-
       this.inputSettingsName.value = this.data.name || '';
       const s = this.data.sessions || DEFAULT_SESSIONS;
       const padSec = (v, fb) => {
@@ -1856,9 +1812,6 @@
       this.cfgFnEnd.value = padSec(s.fnEnd, DEFAULT_SESSIONS.fnEnd);
       this.cfgAnStart.value = padSec(s.anStart, DEFAULT_SESSIONS.anStart);
       this.cfgAnEnd.value = padSec(s.anEnd, DEFAULT_SESSIONS.anEnd);
-
-      this.cfgShiftStart.value = padSec(s.fnStart, DEFAULT_SESSIONS.fnStart);
-      this.cfgShiftEnd.value = padSec(s.anEnd, DEFAULT_SESSIONS.anEnd);
 
       this.applyFontSize(this.data && this.data.fontSize ? this.data.fontSize : 'default');
     }
