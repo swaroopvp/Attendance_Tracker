@@ -983,6 +983,7 @@
       this.valGraceUsedSummary = document.getElementById('valGraceUsedSummary');
       this.valGraceDaysRemaining = document.getElementById('valGraceDaysRemaining');
       this.valGraceDaysWord = document.getElementById('valGraceDaysWord');
+      this.valGracePerDay = document.getElementById('valGracePerDay');
       this.valGracePeriodDesc = document.getElementById('valGracePeriodDesc');
 
       // Comp-Off Home elements
@@ -996,6 +997,7 @@
       this.valCompTotalMinutes = document.getElementById('valCompTotalMinutes');
       this.valCompDaysRemaining = document.getElementById('valCompDaysRemaining');
       this.valCompDaysWord = document.getElementById('valCompDaysWord');
+      this.valCompPerDay = document.getElementById('valCompPerDay');
       this.valCompTargetDesc = document.getElementById('valCompTargetDesc');
       this.btnHomeQuickAdd = document.getElementById('btnHomeQuickAdd');
       this.btnHomeUpload = document.getElementById('btnHomeUpload');
@@ -1570,6 +1572,14 @@
           this.valGraceUsedSummary.textContent = `${TimeEngine.secToHumanMinSec(usedSec)} used of 300m`;
           this.valGraceDaysRemaining.textContent = remainingWorkingDays;
           this.valGraceDaysWord.textContent = remainingWorkingDays === 1 ? 'Day' : 'Days';
+          if (this.valGracePerDay) {
+            if (remainingWorkingDays > 0) {
+              const perDayMins = Math.round(remainingSec / (60 * remainingWorkingDays));
+              this.valGracePerDay.textContent = `Has ~${perDayMins} ${perDayMins === 1 ? 'minute' : 'minutes'} / day`;
+            } else {
+              this.valGracePerDay.textContent = 'No working days left in period';
+            }
+          }
           this.valGracePeriodDesc.textContent = `Grace time period: ${cycleRangeText}`;
         }
       } else {
@@ -1601,6 +1611,14 @@
           this.valCompTotalMinutes.textContent = `~${totalMinutes} Minutes`;
           this.valCompDaysRemaining.textContent = remainingWorkingDays;
           this.valCompDaysWord.textContent = remainingWorkingDays === 1 ? 'Day' : 'Days';
+          if (this.valCompPerDay) {
+            if (remainingWorkingDays > 0) {
+              const perDayMins = Math.round(neededSec / (60 * remainingWorkingDays));
+              this.valCompPerDay.textContent = `Requires ~${perDayMins} ${perDayMins === 1 ? 'minute' : 'minutes'} / day`;
+            } else {
+              this.valCompPerDay.textContent = `Requires ~${totalMinutes} ${totalMinutes === 1 ? 'minute' : 'minutes'} (no working days left)`;
+            }
+          }
           this.valCompTargetDesc.textContent = 'For a day of Compensatory Off.';
         }
       }
