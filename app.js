@@ -1136,6 +1136,20 @@
       if (this.btnHomeQuickAdd) this.btnHomeQuickAdd.addEventListener('click', openPunch);
       this.btnLogNewPunch.addEventListener('click', openPunch);
 
+      // Press-and-hold reveal on Home time and days targets
+      const holdTargets = Array.from(document.querySelectorAll('.hold-reveal-target'));
+      const releaseHolds = () => holdTargets.forEach((el) => el.classList.remove('holding'));
+      holdTargets.forEach((el) => {
+        el.addEventListener('pointerdown', () => el.classList.add('holding'));
+        el.addEventListener('pointerup', () => el.classList.remove('holding'));
+        el.addEventListener('pointerleave', () => el.classList.remove('holding'));
+        el.addEventListener('pointercancel', () => el.classList.remove('holding'));
+        el.addEventListener('contextmenu', (e) => e.preventDefault());
+      });
+      window.addEventListener('pointerup', releaseHolds);
+      window.addEventListener('pointercancel', releaseHolds);
+      window.addEventListener('blur', releaseHolds);
+
       const updatePreview = () => this.updatePunchPreview();
       this.entryDate.addEventListener('change', updatePreview);
       this.entryInTime.addEventListener('input', updatePreview);
@@ -1552,7 +1566,7 @@
           this.valGraceHours.textContent = h;
           this.valGraceMinutes.textContent = String(m).padStart(2, '0');
           this.valGraceSeconds.textContent = String(s).padStart(2, '0');
-          this.valGraceTotalMinutes.textContent = `(~${totalMinutesLeft} Minutes left)`;
+          this.valGraceTotalMinutes.textContent = `~${totalMinutesLeft} Minutes left`;
           this.valGraceUsedSummary.textContent = `${TimeEngine.secToHumanMinSec(usedSec)} used of 300m`;
           this.valGraceDaysRemaining.textContent = remainingWorkingDays;
           this.valGraceDaysWord.textContent = remainingWorkingDays === 1 ? 'Day' : 'Days';
@@ -1584,7 +1598,7 @@
           this.valCompHours.textContent = h;
           this.valCompMinutes.textContent = String(m).padStart(2, '0');
           this.valCompSeconds.textContent = String(s).padStart(2, '0');
-          this.valCompTotalMinutes.textContent = `(~${totalMinutes} Minutes)`;
+          this.valCompTotalMinutes.textContent = `~${totalMinutes} Minutes`;
           this.valCompDaysRemaining.textContent = remainingWorkingDays;
           this.valCompDaysWord.textContent = remainingWorkingDays === 1 ? 'Day' : 'Days';
           this.valCompTargetDesc.textContent = 'For a day of Compensatory Off.';

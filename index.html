@@ -12,7 +12,7 @@
 
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css?v=202612044">
+  <link rel="stylesheet" href="style.css?v=202612045">
 
   <!-- SheetJS, PDF.js & Tesseract for Excel/CSV/PDF/OCR Parsing -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -54,38 +54,40 @@
 
           <!-- Active Countdown State -->
           <div id="heroGraceCountdown" class="hero-countdown-box">
-            <div class="need-section">
+            <div class="need-section hold-reveal-target" id="graceTimeHoldTarget">
               <p class="text-you-need">You have</p>
 
-              <div class="time-digits-row">
-                <div class="digit-box box-orange">
-                  <span class="digit-val" id="valGraceHours">5</span>
-                  <span class="unit-letter">h</span>
+              <div class="time-swap-slot">
+                <div class="time-digits-row">
+                  <div class="digit-box box-orange">
+                    <span class="digit-val" id="valGraceHours">5</span>
+                    <span class="unit-letter">h</span>
+                  </div>
+                  <div class="digit-box box-cyan">
+                    <span class="digit-val" id="valGraceMinutes">00</span>
+                    <span class="unit-letter">m</span>
+                  </div>
+                  <div class="digit-box box-white">
+                    <span class="digit-val" id="valGraceSeconds">00</span>
+                    <span class="unit-letter">s</span>
+                  </div>
                 </div>
-                <div class="digit-box box-cyan">
-                  <span class="digit-val" id="valGraceMinutes">00</span>
-                  <span class="unit-letter">m</span>
-                </div>
-                <div class="digit-box box-white">
-                  <span class="digit-val" id="valGraceSeconds">00</span>
-                  <span class="unit-letter">s</span>
+                <div class="time-hold-details">
+                  <p class="text-total-minutes" id="valGraceTotalMinutes">~300 Minutes left</p>
+                  <p class="text-used-summary" id="valGraceUsedSummary">0m 00s used of 300m</p>
                 </div>
               </div>
-
-              <p class="text-total-minutes" id="valGraceTotalMinutes">(~300 Minutes left)</p>
-              <p class="text-used-summary" id="valGraceUsedSummary">0m 00s used of 300m</p>
             </div>
 
-            <div class="days-section">
+            <div class="days-section hold-reveal-target" id="graceDaysHoldTarget">
               <p class="text-in">For the next</p>
               <div class="days-number-row">
                 <span class="text-days-val" id="valGraceDaysRemaining">0</span>
                 <span class="text-days-word" id="valGraceDaysWord">Days</span>
               </div>
-            </div>
-
-            <div class="footer-target-section">
-              <p class="text-target-desc" id="valGracePeriodDesc">Grace time period: 16 Nov – 15 Dec</p>
+              <div class="footer-target-section days-hold-details">
+                <p class="text-target-desc" id="valGracePeriodDesc">Grace time period: 16 Nov – 15 Dec</p>
+              </div>
             </div>
           </div>
         </div>
@@ -104,37 +106,39 @@
 
           <!-- Countdown State -->
           <div id="heroCompOffCountdown" class="hero-countdown-box">
-            <div class="need-section">
+            <div class="need-section hold-reveal-target" id="compOffTimeHoldTarget">
               <p class="text-you-need">You need</p>
 
-              <div class="time-digits-row">
-                <div class="digit-box box-orange">
-                  <span class="digit-val" id="valCompHours">10</span>
-                  <span class="unit-letter">h</span>
+              <div class="time-swap-slot">
+                <div class="time-digits-row">
+                  <div class="digit-box box-orange">
+                    <span class="digit-val" id="valCompHours">10</span>
+                    <span class="unit-letter">h</span>
+                  </div>
+                  <div class="digit-box box-cyan">
+                    <span class="digit-val" id="valCompMinutes">00</span>
+                    <span class="unit-letter">m</span>
+                  </div>
+                  <div class="digit-box box-white">
+                    <span class="digit-val" id="valCompSeconds">00</span>
+                    <span class="unit-letter">s</span>
+                  </div>
                 </div>
-                <div class="digit-box box-cyan">
-                  <span class="digit-val" id="valCompMinutes">00</span>
-                  <span class="unit-letter">m</span>
-                </div>
-                <div class="digit-box box-white">
-                  <span class="digit-val" id="valCompSeconds">00</span>
-                  <span class="unit-letter">s</span>
+                <div class="time-hold-details">
+                  <p class="text-total-minutes" id="valCompTotalMinutes">~600 Minutes</p>
                 </div>
               </div>
-
-              <p class="text-total-minutes" id="valCompTotalMinutes">(~600 Minutes)</p>
             </div>
 
-            <div class="days-section">
+            <div class="days-section hold-reveal-target" id="compOffDaysHoldTarget">
               <p class="text-in">In</p>
               <div class="days-number-row">
                 <span class="text-days-val" id="valCompDaysRemaining">0</span>
                 <span class="text-days-word" id="valCompDaysWord">Days</span>
               </div>
-            </div>
-
-            <div class="footer-target-section">
-              <p class="text-target-desc" id="valCompTargetDesc">For a day of Compensatory Off.</p>
+              <div class="footer-target-section days-hold-details">
+                <p class="text-target-desc" id="valCompTargetDesc">For a day of Compensatory Off.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -487,6 +491,6 @@
 
   </div>
 
-  <script src="app.js?v=202612044"></script>
+  <script src="app.js?v=202612045"></script>
 </body>
 </html>
