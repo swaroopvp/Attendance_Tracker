@@ -136,6 +136,8 @@ html, body {
 .home-quick-add-row {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 12px;
 }
 

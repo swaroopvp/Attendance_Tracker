@@ -998,6 +998,7 @@
       this.valCompDaysWord = document.getElementById('valCompDaysWord');
       this.valCompTargetDesc = document.getElementById('valCompTargetDesc');
       this.btnHomeQuickAdd = document.getElementById('btnHomeQuickAdd');
+      this.btnHomeUpload = document.getElementById('btnHomeUpload');
 
       // Navigation
       this.navButtons = document.querySelectorAll('.nav-btn');
@@ -1292,6 +1293,9 @@
       });
 
       // SPARK Import Triggers
+      if (this.btnHomeUpload) {
+        this.btnHomeUpload.addEventListener('click', () => this.openSparkImportModal());
+      }
       if (this.btnSparkImageUpload) {
         this.btnSparkImageUpload.addEventListener('click', () => this.openSparkImportModal());
       }
