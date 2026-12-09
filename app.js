@@ -13,6 +13,7 @@
   const MAX_DAILY_GRACE_SECONDS = 60 * 60;  // 3,600s (60:00)
   const TARGET_COMPOFF_SECONDS = 10 * 3600; // 36,000s (10:00:00)
   const STD_COMPOFF_DAY_SECONDS = 7 * 3600; // 25,200s (7h standard shift)
+  const SINGLE_PUNCH_BADGE_HTML = '<div class="remark-stack"><span class="remark-tag remark-tag-danger">Absent</span><span class="remark-tag remark-tag-neutral">Single Punch</span></div>';
 
   const DEFAULT_SESSIONS = {
     fnStart: '10:15:00',
@@ -1098,11 +1099,6 @@
           this.data.activeMode = newMode;
           Storage.save(this.data);
           this.renderAll();
-
-          if (newMode === 'grace' && this.isPrevMonthMissingForGrace()) {
-            const grace = TimeEngine.getActiveGraceCycle();
-            this.showToast(`Previous month (${grace.prevMonthLabel}) attendance not found. Please upload it for Grace Time.`);
-          }
         });
       });
 
@@ -1138,15 +1134,33 @@
       if (this.btnHomeQuickAdd) this.btnHomeQuickAdd.addEventListener('click', openPunch);
       this.btnLogNewPunch.addEventListener('click', openPunch);
 
-      // Press-and-hold reveal on Home time and days targets
+      // Press-and-hold reveal on Home time and days targets (without OS text selection/Copy popup)
+      const isEditableEl = (el) => Boolean(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable));
+      document.addEventListener('selectstart', (e) => {
+        if (!isEditableEl(e.target)) e.preventDefault();
+      });
+      document.addEventListener('contextmenu', (e) => {
+        if (!isEditableEl(e.target)) e.preventDefault();
+      });
       const holdTargets = Array.from(document.querySelectorAll('.hold-reveal-target'));
       const releaseHolds = () => holdTargets.forEach((el) => el.classList.remove('holding'));
       holdTargets.forEach((el) => {
-        el.addEventListener('pointerdown', () => el.classList.add('holding'));
+        el.addEventListener('pointerdown', (e) => {
+          if (e.button && e.button !== 0) return;
+          const sel = window.getSelection ? window.getSelection() : null;
+          if (sel && sel.rangeCount) sel.removeAllRanges();
+          el.classList.add('holding');
+        });
+        el.addEventListener('touchstart', () => {
+          const sel = window.getSelection ? window.getSelection() : null;
+          if (sel && sel.rangeCount) sel.removeAllRanges();
+        }, { passive: true });
         el.addEventListener('pointerup', () => el.classList.remove('holding'));
         el.addEventListener('pointerleave', () => el.classList.remove('holding'));
         el.addEventListener('pointercancel', () => el.classList.remove('holding'));
         el.addEventListener('contextmenu', (e) => e.preventDefault());
+        el.addEventListener('selectstart', (e) => e.preventDefault());
+        el.addEventListener('dragstart', (e) => e.preventDefault());
       });
       window.addEventListener('pointerup', releaseHolds);
       window.addEventListener('pointercancel', releaseHolds);
@@ -1648,7 +1662,7 @@
 
       let statusPart = '';
       if (evalItem.tag === 'single_punch') {
-        statusPart = `<span class="remark-tag remark-tag-neutral">Single Punch</span>`;
+        statusPart = SINGLE_PUNCH_BADGE_HTML;
       } else if (evalItem.tag === 'leave_over_60') {
         statusPart = `<span class="remark-tag remark-tag-danger">Leave (&gt;60m)</span>`;
       } else if (evalItem.tag === 'leave_pool_exceeded') {
@@ -1691,7 +1705,7 @@
         return '';
       }
 
-      if (hasIn !== hasOut) return `<span class="remark-tag remark-tag-neutral">Single Punch</span>`;
+      if (hasIn !== hasOut) return SINGLE_PUNCH_BADGE_HTML;
       if (rec.status === 'OD') return `<span class="remark-tag remark-tag-od">OD</span>`;
       if (rec.status === 'COFF') return `<span class="remark-tag remark-tag-coff">COFF</span>`;
       if (rec.status === 'CL') return `<span class="remark-tag remark-tag-leave">Leave</span>`;
@@ -2105,7 +2119,7 @@
       } else if (res.tag === 'single_punch') {
         this.previewMetricValue.textContent = '00:00';
         this.previewMetricValue.className = 'extra-neutral';
-        this.previewSessionHint.textContent = 'Single Punch (excluded from grace deduction)';
+        this.previewSessionHint.textContent = 'Absent · Single Punch (excluded from grace deduction)';
       } else if (res.tag === 'leave_over_60') {
         this.previewMetricValue.textContent = 'Leave (>60m)';
         this.previewMetricValue.className = 'extra-danger-red';
@@ -2240,16 +2254,19 @@
     clearSparkStatus() {
       if (this.sparkImportStatus) {
         this.sparkImportStatus.style.display = 'none';
-        this.sparkImportStatus.classList.remove('spark-status-error');
+        this.sparkImportStatus.classList.remove('spark-status-error', 'spark-status-info');
       }
       this.hideToast();
     }
 
-    setSparkStatus(message, isError = false) {
+    setSparkStatus(message, statusType = false) {
+      const isError = statusType === true || statusType === 'error';
+      const isInfo = statusType === 'info';
       const modalOpen = Boolean(this.modalSparkImport && this.modalSparkImport.classList.contains('open'));
       if (modalOpen && this.sparkImportStatus && this.sparkStatusText) {
         this.sparkStatusText.textContent = message;
         this.sparkImportStatus.classList.toggle('spark-status-error', isError);
+        this.sparkImportStatus.classList.toggle('spark-status-info', isInfo);
         this.sparkImportStatus.style.display = 'flex';
         this.hideToast();
         return;
@@ -2569,6 +2586,9 @@
           const isNoPunchStatus = ['OD', 'CL', 'COFF', 'A'].includes(row.status);
           const inDisp = row.inTime ? row.inTime : (isNoPunchStatus ? '--' : '--:--:--');
           const outDisp = row.outTime ? row.outTime : (isNoPunchStatus ? '--' : '--:--:--');
+          const hasIn = Boolean(row.inTime && row.inTime !== '--');
+          const hasOut = Boolean(row.outTime && row.outTime !== '--');
+          const isSinglePunch = hasIn !== hasOut;
 
           let statusBadge = 'Present';
           if (row.status === 'OD') statusBadge = `<span class="remark-tag remark-tag-od">OD</span>`;
@@ -2576,7 +2596,7 @@
           else if (row.status === 'COFF') statusBadge = `<span class="remark-tag remark-tag-coff">COFF</span>`;
           else if (row.status === 'CL') statusBadge = `<span class="remark-tag remark-tag-leave">Leave</span>`;
           else if (row.status === 'CL_HALF') statusBadge = `<span class="remark-tag remark-tag-leave">Leave ${row.duration}</span>`;
-          else if (row.status === 'A') statusBadge = `<span class="remark-tag remark-tag-danger">Absent</span>`;
+          else if (row.status === 'A' || (row.status === 'P' && isSinglePunch)) statusBadge = `<span class="remark-tag remark-tag-danger">Absent</span>`;
 
           let remarksHtml = '';
           if (mode === 'grace' && TimeEngine.isDateInRange(row.date, shared.grace.cycleStart, shared.grace.cycleEnd)) {
@@ -2662,6 +2682,30 @@
 
       this.data.records = Array.from(recordMap.values()).sort((a, b) => b.date.localeCompare(a.date));
       Storage.save(this.data);
+
+      const sharedAfter = TimeEngine.getSharedWindow();
+      const isGraceTwoMonth = this.getActiveMode() === 'grace' && sharedAfter.grace.isTwoMonthPhase;
+      const missingMonths = isGraceTwoMonth
+        ? sharedAfter.grace.allowedMonths.filter((ym) => !this.data.records.some((r) => {
+            const [y, m] = r.date.split('-').map(Number);
+            return y === ym.year && m === ym.month;
+          }))
+        : [];
+
+      if (isGraceTwoMonth && missingMonths.length > 0) {
+        this.pendingSparkRows = [];
+        if (this.sparkPreviewContainer) this.sparkPreviewContainer.style.display = 'none';
+        if (this.sparkPasteBox) this.sparkPasteBox.style.display = 'none';
+        if (this.sparkPasteText) this.sparkPasteText.value = '';
+        if (this.inputSparkFile) this.inputSparkFile.value = '';
+        this.renderAll();
+        this.renderSparkCycleBanner();
+        const missingLabel = missingMonths
+          .map((ym) => new Date(ym.year, ym.month - 1, 1).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }))
+          .join(' / ');
+        this.setSparkStatus(`Imported ${importedCount} records · Upload ${missingLabel} report next`, 'info');
+        return;
+      }
 
       this.closeSparkImportModal();
       this.renderAll();

@@ -63,6 +63,9 @@
 html, body {
   width: 100%;
   height: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   background-color: #0b0d14;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   color: var(--text-white);
@@ -70,6 +73,12 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+input, textarea, select, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 
 .app-container {
@@ -104,6 +113,9 @@ html, body {
     border-left: 1px solid var(--border-subtle);
     border-right: 1px solid var(--border-subtle);
   }
+  .home-mode-dock {
+    max-width: 438px;
+  }
 }
 
 .view-panel {
@@ -123,14 +135,26 @@ html, body {
    ========================================================================== */
 .minimal-welcome-container {
   flex: 1;
-  padding: 44px 28px 0 28px;
+  padding: 44px 28px 124px 28px;
   display: flex;
   flex-direction: column;
 }
 
 .home-mode-dock {
-  margin: auto -10px 0 -10px;
-  padding-top: 16px;
+  position: fixed;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 440px;
+  padding: 10px 18px 6px 18px;
+  background: linear-gradient(to bottom, rgba(18, 21, 30, 0) 0%, rgba(18, 21, 30, 0.94) 24%, rgba(18, 21, 30, 0.98) 100%);
+  z-index: 199;
+  pointer-events: none;
+}
+
+.home-mode-dock > * {
+  pointer-events: auto;
 }
 
 .home-quick-add-row {
@@ -354,11 +378,16 @@ html, body {
   color: #ffffff;
 }
 
-.hold-reveal-target {
+.hold-reveal-target,
+.hold-reveal-target * {
   touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none;
+}
+
+.hold-reveal-target {
   cursor: pointer;
 }
 
@@ -709,6 +738,13 @@ html, body {
 .remark-tag-neutral {
   background: rgba(148, 163, 184, 0.15);
   color: #94a3b8;
+}
+
+.remark-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
 }
 
 .table-empty-row td {
@@ -1264,6 +1300,10 @@ html, body {
   transform: translateX(-50%) translateY(0);
 }
 
+#app:has(#viewHome.active) .toast-bar {
+  bottom: 168px;
+}
+
 /* ==========================================================================
    SPARK IMPORT & OCR STYLES
    ========================================================================== */
@@ -1434,7 +1474,15 @@ html, body {
   text-align: center;
 }
 
-.spark-status-box.spark-status-error .spinner-inline {
+.spark-status-box.spark-status-info {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: var(--color-cyan);
+  text-align: center;
+}
+
+.spark-status-box.spark-status-error .spinner-inline,
+.spark-status-box.spark-status-info .spinner-inline {
   display: none;
 }
 
